@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northants Green Party - Official Redesign</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Brand Fonts: Bebas Neue (Headlines) and Manrope (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* OFFICIAL GREEN PARTY PALETTE (2023 Guidelines) */
+        :root {
+            /* Core Colors */
+            --fair-green: #00a85a;      /* Pantone 7481C - Main Brand Color */
+            --forest-green: #00643b;    /* Pantone 3425C - Darker Brand Color */
+            
+            /* Secondary/Digital Colors */
+            --highlighter-green: #27e663; /* Digital Only Accent */
+            --apple-green: #6ab023;
+            
+            /* Neutrals */
+            --gp-black: #231f20;        /* Pantone Black C */
+            --gp-dark-grey: #333333;
+            --gp-white: #ffffff;
+            
+            /* Functional mappings */
+            --bg-dark: var(--gp-black);
+            --bg-panel: var(--forest-green);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--gp-white);
+            font-family: 'Manrope', sans-serif; /* Official Body Font */
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Bebas Neue', sans-serif; /* Official Headline Font */
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        /* Scrollytelling Animations */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Bento Grid Hover Effects */
+        .bento-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(39, 230, 99, 0.2); /* Uses Highlighter Green for glow */
+        }
+
+        /* Map Zone Highlights */
+        .zone-btn.active {
+            background-color: var(--fair-green);
+            color: white;
+            border-color: var(--fair-green);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--forest-green);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--fair-green);
+        }
+
+        /* Hero Video Background Simulation */
+        .hero-bg {
+            /* Overlay using Forest Green tint */
+            background: linear-gradient(to bottom, rgba(0, 100, 59, 0.4), rgba(35, 31, 32, 1)), 
+                        url('https://images.unsplash.com/photo-1509812726252-8418080f0c0d?q=80&w=2832&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Utility classes for dynamic brand colors */
+        .text-fair-green { color: var(--fair-green); }
+        .bg-fair-green { background-color: var(--fair-green); }
+        .border-fair-green { border-color: var(--fair-green); }
+        
+        .text-highlighter { color: var(--highlighter-green); }
+        
+        .bg-forest-green { background-color: var(--forest-green); }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#00a85a] selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="absolute inset-0 bg-[#231f20]/90 backdrop-blur-md border-b border-white/10"></div>
+        <div class="relative container mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <!-- Updated Logo using specific URL provided -->
+            <div class="flex flex-col items-start">
+                <!-- Using brightness-0 invert to make the logo pure white for the dark header -->
+                <img src="https://members.greenparty.org.uk/sites/default/files/2025-10/green-party-wide-logo-fair-rgb.png" alt="Green Party Logo" class="h-10 md:h-12 w-auto mb-1 brightness-0 invert">
+                <span class="font-manrope font-bold text-sm tracking-wide text-white ml-1">West Northamptonshire</span>
+            </div>
+
+            <div class="hidden md:flex gap-8 text-sm font-semibold tracking-wide uppercase">
+                <a href="#" class="hover:text-[#00a85a] transition-colors">Campaigns</a>
+                <a href="#" class="hover:text-[#00a85a] transition-colors">People</a>
+                <a href="#" class="hover:text-[#00a85a] transition-colors">News</a>
+                <a href="#" class="hover:text-[#00a85a] transition-colors">Events</a>
+            </div>
+
+            <a href="#" class="relative hidden md:inline-flex group overflow-hidden px-6 py-2 bg-white text-[#231f20] font-bold text-sm tracking-wide uppercase">
+                <span class="relative z-10 group-hover:text-white transition-colors duration-300">Join Us</span>
+                <div class="absolute inset-0 bg-[#00a85a] transform scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
+            </a>
+            
+            <!-- Mobile Menu Icon -->
+            <button class="md:hidden text-white">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section: Scrollytelling -->
+    <header class="relative h-screen min-h-[600px] flex items-center justify-center hero-bg overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            
+            <!-- Sequence 1 -->
+            <div class="hero-text-sequence absolute inset-0 flex flex-col items-center justify-center transition-opacity duration-700" id="hero-1">
+                <span class="text-[#27e663] font-display tracking-[0.2em] mb-4 text-lg animate-pulse">EST. 1990 • NORTHAMPTONSHIRE</span>
+                <h1 class="text-6xl md:text-9xl font-display font-bold mb-6 leading-none">
+                    THIS IS OUR <br><span class="text-[#00a85a]">HOME.</span>
+                </h1>
+            </div>
+
+            <!-- Sequence 2 (Hidden initially) -->
+            <div class="hero-text-sequence absolute inset-0 flex flex-col items-center justify-center opacity-0 transition-opacity duration-700 pointer-events-none" id="hero-2">
+                <h1 class="text-6xl md:text-9xl font-display font-bold mb-6 leading-none">
+                    LET'S <span class="text-white bg-[#00a85a] px-4 pt-2 inline-block transform -skew-x-6">PROTECT</span> IT.
+                </h1>
+                <p class="max-w-xl mx-auto text-xl text-gray-200 mb-8 font-light">
+                    From the Nene Valley to the streets of Corby. <br>Real change starts at your doorstep.
+                </p>
+                <div class="flex gap-4">
+                    <button class="bg-[#00a85a] hover:bg-[#27e663] text-white px-8 py-4 font-bold uppercase tracking-wider transition-all transform hover:scale-105 border-none">
+                        View Manifesto
+                    </button>
+                    <button class="border-2 border-white hover:bg-white hover:text-[#231f20] text-white px-8 py-4 font-bold uppercase tracking-wider transition-all">
+                        Volunteer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce opacity-70">
+                <i data-lucide="arrow-down" class="w-8 h-8 text-[#00a85a]"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bento Grid Section: News & Updates -->
+    <section class="py-20 bg-[#231f20]">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-12 border-b border-[#00643b] pb-6">
+                <div>
+                    <h2 class="text-5xl font-display text-white mb-2">LATEST UPDATES</h2>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-2 text-[#00a85a] hover:text-[#27e663] font-bold uppercase tracking-wider transition-colors">
+                    View Archive <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+
+            <!-- THE BENTO GRID -->
+            <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-3 gap-6 h-auto md:h-[800px]">
+                
+                <!-- Large Feature (2x2) -->
+                <article class="bento-card group relative md:col-span-2 md:row-span-2 bg-[#00643b] border border-white/5">
+                    <!-- Updated Cost of Living Image -->
+                    <img src="https://static.independent.co.uk/2022/06/29/08/newFile-4.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-30 mix-blend-overlay">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#00643b] via-transparent to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8">
+                        <span class="bg-[#fae100] text-[#231f20] text-xs font-bold uppercase tracking-widest px-3 py-1 mb-4 inline-block">Urgent Action</span>
+                        <h3 class="text-4xl md:text-5xl font-display mb-3 leading-none">Cost of Living Crisis</h3>
+                        <p class="text-gray-100 text-lg mb-6 line-clamp-2 font-light">Families in Northamptonshire are struggling with rising bills. We need your voice to shape our response.</p>
+                        <button class="bg-white text-[#00643b] px-6 py-3 font-bold uppercase text-sm hover:bg-[#27e663] transition-colors">
+                            Take Part in Consultation
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Tall Stat Card (1x2) -->
+                <article class="bento-card md:col-span-1 md:row-span-2 bg-[#001f4e] p-8 flex flex-col justify-between border border-white/5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-32 bg-[#00a85a] rounded-full blur-3xl -mr-16 -mt-16 opacity-20 pointer-events-none"></div>
+                    <div>
+                        <h3 class="text-2xl font-display text-white mb-8 border-b border-white/10 pb-4">IMPACT TRACKER</h3>
+                        <div class="space-y-8">
+                            <div>
+                                <div class="text-5xl font-display text-[#27e663] mb-1" id="counter-1">1,240</div>
+                                <div class="text-xs uppercase tracking-widest text-white/70 font-bold">Trees Planted</div>
+                            </div>
+                            <div>
+                                <div class="text-5xl font-display text-[#27e663] mb-1" id="counter-2">45</div>
+                                <div class="text-xs uppercase tracking-widest text-white/70 font-bold">New Members (May)</div>
+                            </div>
+                             <div>
+                                <div class="text-5xl font-display text-[#27e663] mb-1">£8k</div>
+                                <div class="text-xs uppercase tracking-widest text-white/70 font-bold">Raised Locally</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="w-full mt-6 py-3 border border-white/20 hover:bg-white hover:text-[#001f4e] font-bold uppercase tracking-wider text-sm transition-all">
+                        View Reports
+                    </button>
+                </article>
+
+                <!-- Small Event (1x1) -->
+                <article class="bento-card md:col-span-1 md:row-span-1 bg-[#333333] p-6 border-l-8 border-[#00a85a] flex flex-col justify-center">
+                    <div class="text-[#00a85a] text-xs font-bold uppercase tracking-widest mb-2">Upcoming Event</div>
+                    <h3 class="text-3xl font-display leading-none mb-2">Green Pub Social</h3>
+                    <div class="flex items-center gap-2 text-sm text-gray-300 mt-2">
+                        <i data-lucide="calendar" class="w-4 h-4 text-[#00a85a]"></i>
+                        <span>Thu, 15th June • 19:00</span>
+                    </div>
+                </article>
+
+                 <!-- Small Quote (1x1) -->
+                <article class="bento-card md:col-span-1 md:row-span-1 bg-[#00a85a] p-6 flex flex-col justify-center relative overflow-hidden">
+                    <i data-lucide="quote" class="absolute top-4 right-4 text-[#00643b] w-12 h-12 opacity-30"></i>
+                    <p class="text-white font-display text-2xl leading-tight relative z-10">"We don't inherit the earth from our ancestors, we borrow it from our children."</p>
+                </article>
+
+                <!-- Wide Feature (2x1) -->
+                <article class="bento-card md:col-span-2 md:row-span-1 bg-[#00643b] p-8 flex items-center justify-between border border-white/5 group">
+                    <div class="pr-4">
+                        <h3 class="text-4xl font-display mb-2">Join the Movement</h3>
+                        <p class="text-gray-200 text-sm font-light">We need thinkers, doers, and tea-makers.</p>
+                    </div>
+                    <div class="h-14 w-14 bg-white text-[#00643b] flex items-center justify-center transform group-hover:rotate-45 transition-transform duration-300">
+                        <i data-lucide="arrow-up-right" class="w-8 h-8"></i>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section class="py-24 bg-[#00643b] relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#27e663 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-5xl md:text-7xl font-display mb-4 text-white">LOCAL ACTION</h2>
+                <p class="text-xl text-gray-200 font-light">Find your local team. Politics works best when it's local.</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-12 items-start">
+                
+                <!-- Zone Selector (Map Substitute) -->
+                <div class="w-full md:w-1/3 space-y-3">
+                    <p class="text-xs font-bold text-[#27e663] uppercase tracking-widest mb-4">Select Ward</p>
+                    <button onclick="updateZone('woodford', this)" class="zone-btn active w-full text-left p-5 bg-[#231f20] border border-transparent hover:border-[#00a85a] transition-all flex justify-between items-center group">
+                        <span class="font-display text-2xl tracking-wide">Woodford & Weedon</span>
+                        <i data-lucide="chevron-right" class="opacity-0 group-hover:opacity-100 transition-opacity text-[#00a85a]"></i>
+                    </button>
+                    <button onclick="updateZone('billing', this)" class="zone-btn w-full text-left p-5 bg-[#231f20] border border-transparent hover:border-[#00a85a] transition-all flex justify-between items-center group">
+                        <span class="font-display text-2xl tracking-wide">Billing</span>
+                        <i data-lucide="chevron-right" class="opacity-0 group-hover:opacity-100 transition-opacity text-[#00a85a]"></i>
+                    </button>
+                    <button onclick="updateZone('abington', this)" class="zone-btn w-full text-left p-5 bg-[#231f20] border border-transparent hover:border-[#00a85a] transition-all flex justify-between items-center group">
+                        <span class="font-display text-2xl tracking-wide">Abington</span>
+                        <i data-lucide="chevron-right" class="opacity-0 group-hover:opacity-100 transition-opacity text-[#00a85a]"></i>
+                    </button>
+                </div>
+
+                <!-- Dynamic Zone Content -->
+                <div class="w-full md:w-2/3 bg-[#231f20] p-8 md:p-12 border border-white/5 relative min-h-[400px]">
+                    <div id="zone-content" class="transition-opacity duration-300">
+                        <!-- Dynamic content injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-20 border-t border-[#00643b] text-sm">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <!-- Updated Footer Icon using specific URL provided -->
+                    <img src="https://members.greenparty.org.uk/sites/default/files/2025-10/green-party-wide-logo-fair-rgb.png" alt="Green Party Logo" class="h-12 w-auto mb-6 brightness-0 invert opacity-80">
+                    <p class="text-gray-500 leading-relaxed">Promoted by Northants Green Party on behalf of the Green Party of England & Wales.</p>
+                </div>
+                <div>
+                    <h4 class="font-display text-xl text-white mb-6 tracking-wide">Connect</h4>
+                    <ul class="space-y-4 text-gray-500 font-semibold">
+                        <li><a href="#" class="hover:text-[#00a85a]">Facebook</a></li>
+                        <li><a href="#" class="hover:text-[#00a85a]">Twitter / X</a></li>
+                        <li><a href="#" class="hover:text-[#00a85a]">Instagram</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display text-xl text-white mb-6 tracking-wide">Resources</h4>
+                    <ul class="space-y-4 text-gray-500 font-semibold">
+                        <li><a href="#" class="hover:text-[#00a85a]">Policy Library</a></li>
+                        <li><a href="#" class="hover:text-[#00a85a]">Member Area</a></li>
+                        <li><a href="#" class="hover:text-[#00a85a]">Press Kit</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display text-xl text-white mb-6 tracking-wide">Subscribe</h4>
+                    <form class="flex gap-2">
+                        <input type="email" placeholder="Email address" class="bg-[#333333] border border-transparent px-4 py-3 w-full focus:outline-none focus:border-[#00a85a] text-white font-manrope">
+                        <button class="bg-[#00a85a] text-white px-6 py-3 font-bold uppercase hover:bg-[#27e663] transition-colors">OK</button>
+                    </form>
+                </div>
+            </div>
+            <div class="text-center text-gray-700 pt-8 border-t border-[#333333]">
+                &copy; 2026 Northants Green Party. Built for the future.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button (FAB) -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <div id="action-menu" class="absolute bottom-20 right-0 w-64 bg-white rounded-none shadow-2xl transform scale-90 opacity-0 pointer-events-none transition-all duration-300 origin-bottom-right overflow-hidden">
+            <div class="bg-[#231f20] p-4 border-b border-gray-100">
+                <span class="text-xs font-bold text-[#00a85a] uppercase tracking-widest">Daily Actions</span>
+            </div>
+            <div class="p-2">
+                <a href="#" class="flex items-center gap-3 p-3 hover:bg-gray-100 transition-colors text-[#231f20]">
+                    <div class="bg-[#00a85a]/10 p-2 text-[#00a85a]"><i data-lucide="pen-tool" class="w-5 h-5"></i></div>
+                    <div class="text-sm font-bold uppercase">Sign Petition</div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 hover:bg-gray-100 transition-colors text-[#231f20]">
+                    <div class="bg-blue-100 p-2 text-blue-600"><i data-lucide="share-2" class="w-5 h-5"></i></div>
+                    <div class="text-sm font-bold uppercase">Share Update</div>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 hover:bg-gray-100 transition-colors text-[#231f20]">
+                    <div class="bg-yellow-100 p-2 text-yellow-600"><i data-lucide="coffee" class="w-5 h-5"></i></div>
+                    <div class="text-sm font-bold uppercase">Donate £3</div>
+                </a>
+            </div>
+        </div>
+        <button onclick="toggleActionMenu()" class="bg-[#00a85a] hover:bg-[#27e663] text-white w-16 h-16 shadow-[0_0_20px_rgba(0,168,90,0.5)] flex items-center justify-center transition-transform hover:scale-110">
+            <i data-lucide="zap" class="w-8 h-8 fill-current"></i>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Data for the Map/Zone Section
+        const zones = {
+            woodford: {
+                title: "WOODFORD & WEEDON",
+                candidate: "Ed Jaspers",
+                email: "ed.jaspers@northantsgreen.org",
+                // Updated Candidate Image
+                image: "https://northants.greenparty.org.uk/wp-content/uploads/sites/241/2025/03/IMG-20240927-WA0002-1024x770.jpg",
+                priorities: ["Better Rural Transport", "Social Equality", "SEND Opportunities"]
+            },
+            billing: {
+                title: "BILLING",
+                candidate: "Sarah Jenkins",
+                email: "sarah.jenkins@northantsgreen.org",
+                image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80",
+                priorities: ["Flood Defences", "Community Centers", "Youth Engagement"]
+            },
+            abington: {
+                title: "ABINGTON",
+                candidate: "Dr. James Miller",
+                email: "james.miller@northantsgreen.org",
+                image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80",
+                priorities: ["Park Maintenance", "Cycling Infrastructure", "Air Quality"]
+            }
+        };
+
+        function updateZone(zoneKey, btnRef) {
+            const data = zones[zoneKey];
+            const contentDiv = document.getElementById('zone-content');
+            
+            // Handle buttons
+            if (btnRef) {
+                document.querySelectorAll('.zone-btn').forEach(btn => btn.classList.remove('active'));
+                btnRef.classList.add('active');
+            }
+
+            // Fade out
+            contentDiv.style.opacity = '0';
+
+            setTimeout(() => {
+                contentDiv.innerHTML = `
+                    <div class="flex flex-col md:flex-row gap-8 items-center md:items-start h-full">
+                        <img src="${data.image}" class="w-32 h-32 md:w-48 md:h-48 object-cover shadow-2xl ring-4 ring-[#00a85a]">
+                        <div class="flex-1 text-center md:text-left">
+                            <h3 class="text-4xl font-display text-white mb-2 leading-none">${data.title}</h3>
+                            <div class="text-[#00a85a] font-bold mb-6 text-xl tracking-wide uppercase">Candidate: ${data.candidate}</div>
+                            
+                            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Local Priorities</h4>
+                            <ul class="space-y-3 mb-8">
+                                ${data.priorities.map(p => `<li class="flex items-center gap-3 text-gray-200 text-lg"><i data-lucide="check-circle" class="w-5 h-5 text-[#00a85a]"></i> ${p}</li>`).join('')}
+                            </ul>
+
+                            <a href="mailto:${data.email}" class="inline-flex items-center gap-2 bg-white text-[#231f20] px-8 py-4 font-bold uppercase hover:bg-[#00a85a] hover:text-white transition-colors tracking-wide">
+                                <i data-lucide="mail" class="w-4 h-4"></i> Contact ${data.candidate.split(' ')[0]}
+                            </a>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons(); // Re-init icons
+                contentDiv.style.opacity = '1';
+            }, 300);
+        }
+
+        // Render Initial Zone
+        // Pass the first button element explicitly for the initial load
+        updateZone('woodford', document.querySelector('.zone-btn'));
+
+        // Action Menu Toggle
+        let isActionMenuOpen = false;
+        function toggleActionMenu() {
+            const menu = document.getElementById('action-menu');
+            isActionMenuOpen = !isActionMenuOpen;
+            
+            if (isActionMenuOpen) {
+                menu.classList.remove('opacity-0', 'pointer-events-none', 'scale-90');
+                menu.classList.add('opacity-100', 'pointer-events-auto', 'scale-100');
+            } else {
+                menu.classList.add('opacity-0', 'pointer-events-none', 'scale-90');
+                menu.classList.remove('opacity-100', 'pointer-events-auto', 'scale-100');
+            }
+        }
+
+        // Scroll Effects (Scrollytelling & Navbar)
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const hero1 = document.getElementById('hero-1');
+            const hero2 = document.getElementById('hero-2');
+            const navbar = document.getElementById('navbar');
+
+            // Navbar Logic
+            if (scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+
+            // Hero Logic
+            if (scrollY > 100) {
+                hero1.classList.add('opacity-0');
+                hero2.classList.remove('opacity-0', 'pointer-events-none');
+                hero2.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                hero1.classList.remove('opacity-0');
+                hero2.classList.add('opacity-0', 'pointer-events-none');
+                hero2.classList.remove('opacity-100', 'pointer-events-auto');
+            }
+        });
+
+        // Simple Intersection Observer for Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
